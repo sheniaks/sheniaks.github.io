@@ -17,12 +17,12 @@
 :root{--red:#9c2a1f;--deep:#5f1712;--sky:#d9ecf2;--wheat:#ffc94d;--ink:#2a1512;--paper:#fff;--line:#e3cfca}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--paper);color:var(--ink);color-scheme:light;font:17px/1.55 Overpass,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);color-scheme:light;font:19px/1.55 Overpass,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.08;margin:0;font-weight:800;text-wrap:balance}
 h2{font-size:clamp(30px,4.2vw,44px)}h3{font-size:21px}
 p{margin:0;max-width:62ch}a{color:inherit}
 .band{padding:clamp(48px,7vw,88px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
-.lead{margin-top:14px;font-size:18px}
+.lead{margin-top:14px;font-size:20px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border:0;border-radius:6px;background:var(--wheat);color:var(--ink);font-family:inherit;font-weight:800;font-size:17px;line-height:1.2;text-decoration:none;cursor:pointer}
 .btn:hover{background:#ffd777}.btn.alt{background:none;box-shadow:inset 0 0 0 2px currentColor}
 :focus-visible{outline:3px solid #0b63c5;outline-offset:3px}
@@ -50,7 +50,7 @@ header .btn{min-height:44px;padding:8px 16px}
 .hero{background:linear-gradient(#bfe0ec,#e6f2f0 70%)}
 .hero .txt{padding:clamp(34px,5vw,64px) max(5vw,16px) 0}
 .hero h1{font-size:clamp(36px,5.4vw,60px);max-width:17ch;color:var(--deep)}
-.hero p{margin-top:16px;font-size:19px;max-width:46ch}
+.hero p{margin-top:16px;font-size:21px;max-width:46ch}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .hero .btn:first-child{background:var(--red);color:#fff}.hero .btn:first-child:hover{background:var(--deep)}
 .hero svg{display:block;width:100%;height:clamp(230px,31vw,400px);margin-top:4px}
@@ -59,8 +59,8 @@ header .btn{min-height:44px;padding:8px 16px}
 <section class="hero">
   <div class="txt"><div class="in">
     <h1>Junk removal in Winnipeg, priced before we lift</h1>
-    <p>Send us a few photos. We reply with the full price, and you decide. Single items from $90.</p>
-    <div class="acts"><a class="btn" href="sms:+16472424221">Text photos to 647-242-4221</a><a class="btn alt" href="#quote">Request a quote online</a></div>
+    <p>Tell us what needs to go. We give you the full price, and you decide. Single items from $90.</p>
+    <div class="acts"><a class="btn" href="tel:+16472424221">Call 647-242-4221</a><a class="btn alt" href="#quote">Ask for a price online</a></div>
   </div></div>
   <svg viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A red truck loaded with a sofa, a lamp and boxes, driving beside the river">
     <defs><linearGradient id="rv" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#c9523f"/><stop offset="1" stop-color="#9c2a1f"/></linearGradient></defs>
@@ -120,7 +120,7 @@ header .btn{min-height:44px;padding:8px 16px}
 <style>
 .jobs{background:var(--red);color:#fff}
 .jobs .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,5vw,72px);margin-top:34px}
-.big h3{font-size:clamp(26px,3vw,34px)}.big p{margin-top:12px;font-size:18px}.big .btn{margin-top:22px}
+.big h3{font-size:clamp(26px,3vw,34px)}.big p{margin-top:12px}.big .btn{margin-top:22px}
 .jobs dl{margin:0}.jobs dt{font-weight:800;font-size:20px}.jobs dd{margin:4px 0 18px;padding-bottom:18px;border-bottom:1px solid #c66c60}.jobs dd:last-child{border:0;margin:4px 0 0;padding:0}
 @media(max-width:760px){.jobs .grid{grid-template-columns:1fr}}
 </style>
@@ -188,38 +188,31 @@ header .btn{min-height:44px;padding:8px 16px}
 .quote{background:var(--deep);color:#fff}
 .quote .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,72px)}
 .quote ol{padding-left:22px;margin:22px 0}.quote li{padding:5px 0 5px 4px}.num{font-size:clamp(30px,4vw,42px);font-weight:800;white-space:nowrap}
-form{background:#fff;color:var(--ink);padding:clamp(18px,3vw,32px);border-radius:8px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
-form .w{grid-column:1/-1}label{font-weight:600;display:block}label small{font-weight:400;font-size:15px}
-input,select,textarea{display:block;width:100%;margin-top:6px;min-height:48px;padding:10px 12px;border:1.5px solid #8d706a;border-radius:5px;background:#fff;color:var(--ink);font-family:inherit;font-weight:400;font-size:16px;line-height:1.4}
-[aria-invalid=true]{border-color:#b00020;border-width:2px}.err{color:#b00020;font-weight:600;font-size:15px}
+form{background:#fff;color:var(--ink);padding:clamp(20px,3vw,36px);border-radius:8px;display:grid;gap:24px;font-size:20px}form .btn{min-height:64px;font-size:22px}
+form .w{grid-column:1/-1}label{font-weight:600;display:block}label small{font-weight:400;font-size:18px}label>small[id]{display:block;margin-top:6px}
+input,select,textarea{display:block;width:100%;margin-top:6px;min-height:60px;padding:14px;border:1.5px solid #8d706a;border-radius:5px;background:#fff;color:var(--ink);font-family:inherit;font-weight:400;font-size:20px;line-height:1.4}
+[aria-invalid=true]{border-color:#b00020;border-width:2px}.err{color:#b00020;font-weight:600;font-size:18px;display:block}
 #done{background:#e3f1ea;padding:16px;border-radius:6px}#done[hidden]{display:none}#send:disabled{opacity:.6}
-@media(max-width:800px){.quote .grid{grid-template-columns:1fr}}@media(max-width:460px){form{grid-template-columns:1fr}}
+@media(max-width:800px){.quote .grid{grid-template-columns:1fr}}
 </style>
 <section class="band quote" id="quote"><div class="in grid">
   <div><h2>Get your price</h2>
-    <ol><li>Tell us what needs to go.</li><li>Add up to 5 photos.</li><li>We reply with the price and a time.</li><li>Approve it, and we load and sweep up.</li></ol>
-    <p>Rather call or text?</p><a class="num" href="tel:+16472424221">647-242-4221</a></div>
+    <p class="lead">The easiest way is to call. Tell us what you'd like gone, and we'll take it from there.</p>
+    <p style="margin-top:22px">Call or text</p><a class="num" href="tel:+16472424221">647-242-4221</a>
+    <p style="margin-top:22px">Or fill in this short form, and we'll call or text you back with a price. There's no cost to ask.</p></div>
   <form id="f" method="POST" enctype="multipart/form-data" novalidate>
-    <div id="done" class="w" hidden tabindex="-1"><h3>Request sent</h3><p>Thank you. We'll reply with a price. If it's urgent, call or text 647-242-4221.</p></div>
+    <div id="done" class="w" hidden tabindex="-1"><h3>Request sent</h3><p>Thank you. We'll call or text you with a price. If you'd rather not wait, call 647-242-4221.</p></div>
     <label for="name">Your name<input id="name" name="Name" autocomplete="name" required aria-describedby="e-name"><span class="err" id="e-name"></span></label>
-    <label for="phone">Phone<input id="phone" name="Phone" type="tel" autocomplete="tel" placeholder="204-555-0123" required aria-describedby="e-phone"><span class="err" id="e-phone"></span></label>
-    <label for="email">Email <small>(optional)</small><input id="email" name="email" type="email" autocomplete="email" aria-describedby="e-email"><span class="err" id="e-email"></span></label>
-    <label for="reply">Reply to me by<select id="reply" name="Reply by"><option>Text</option><option>Phone call</option><option>Email</option></select></label>
-    <label for="postal">Postal code<input id="postal" name="Postal code" autocomplete="postal-code" placeholder="R2J 1A1" maxlength="7" required aria-describedby="e-postal"><span class="err" id="e-postal"></span></label>
-    <label for="job">Type of job<select id="job" name="Job type"><option>Furniture or single items</option><option>Garage or basement cleanout</option><option>Estate or downsizing cleanout</option><option>Rental turnover</option><option>Renovation debris</option><option>Free laptop or PC pickup</option><option>Something else</option></select></label>
-    <label for="load">Best guess at size<select id="load" name="Load size"><option>Not sure</option><option>Single large item</option><option>Quarter load</option><option>Half load</option><option>Full load</option></select></label>
-    <label for="where">Where is it?<select id="where" name="Location of items"><option>Main floor</option><option>Basement</option><option>Upstairs</option><option>Apartment or condo with elevator</option><option>Apartment or condo, stairs only</option><option>Garage or yard</option><option>Several places</option></select></label>
-    <label for="day">Preferred day <small>(optional)</small><input id="day" name="Preferred day" type="date"></label>
-    <label for="time">Best time<select id="time" name="Best time"><option>Any time</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
-    <label for="notes" class="w">What needs to go?<textarea id="notes" name="Items" rows="4" placeholder="Sofa, two mattresses, about ten boxes" required aria-describedby="e-notes"></textarea><span class="err" id="e-notes"></span></label>
-    <label for="access" class="w">Anything heavy, tight or hard to reach? <small>(optional)</small><input id="access" name="Access and heavy items"></label>
-    <label for="photos" class="w">Photos <small>(up to 5, optional but they get you a firmer price)</small><input id="photos" type="file" accept="image/*" multiple aria-describedby="ph"><span id="ph" role="status" style="font-size:15px;font-weight:400"></span></label>
+    <label for="phone">Your phone number<input id="phone" name="Phone" type="tel" autocomplete="tel" required aria-describedby="e-phone"><span class="err" id="e-phone"></span></label>
+    <label for="notes">What would you like removed?<textarea id="notes" name="Items" rows="3" required aria-describedby="h-notes e-notes"></textarea><small id="h-notes">For example: a sofa and two mattresses in the basement</small><span class="err" id="e-notes"></span></label>
+    <label for="photos">Add photos, if you can <small>(optional)</small><input id="photos" type="file" accept="image/*" multiple aria-describedby="ph"><small id="ph" role="status"></small></label>
+    <input type="hidden" name="Size chosen" id="load" value="Not chosen"><input type="hidden" name="Job chosen" id="job" value="Not chosen">
     <div id="files" hidden></div>
     <input name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
-    <input type="hidden" name="_template" value="table"><input type="hidden" name="_subject" id="subject"><input type="hidden" name="_next" id="next">
-    <button class="btn w" type="submit" id="send">Send my request</button>
+    <input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_subject" id="subject"><input type="hidden" name="_next" id="next">
+    <button class="btn w" type="submit" id="send">Get my price</button>
     <p class="w err" id="st" role="alert"></p>
-    <p class="w" style="font-size:15px">After you press send, you may see a quick "I'm not a robot" check. <a href="#privacy">How we use your information</a>.</p>
+    <p class="w"><a href="#privacy">How we use your information</a></p>
   </form>
 </div></section>
 
@@ -259,9 +252,8 @@ document.querySelectorAll('svg[data-n]').forEach(s=>{
 for(const [id,d] of [['yes','M3 11l5 5L18 4'],['no','M4 4l12 12M16 4L4 16']])
   $(id).querySelectorAll('li').forEach(l=>l.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="${d}"/></svg>`));
 document.querySelectorAll('[data-load],[data-job]').forEach(a=>a.addEventListener('click',()=>{
-  for(const k of ['load','job'])if(a.dataset[k]){$(k).value=a.dataset[k];$(k).dispatchEvent(new Event('input',{bubbles:true}))}
+  for(const k of ['load','job'])if(a.dataset[k]){$(k).value=a.dataset[k]}
 }));
-const t=new Date(),p=x=>String(x).padStart(2,'0');$('day').min=`${t.getFullYear()}-${p(t.getMonth()+1)}-${p(t.getDate())}`;
 const fail=(id,m)=>{$('e-'+id).textContent=m;$(id).setAttribute('aria-invalid',!!m);return !!m};
 // FormSubmit forwards the form to email. After activation, replace TO with the random alias it gives you.
 const TO=['sheniaks','gmail.com'].join('@');
@@ -288,25 +280,22 @@ $('photos').addEventListener('change',async()=>{
   $('ph').textContent=all.length?`${n} ${n===1?'photo':'photos'} ready.${all.length>5?' Only the first 5 are sent.':''}${bad?` ${bad} could not be added. You can text it to us.`:''}`:'';
 });
 $('f').addEventListener('submit',e=>{
-  const pc=$('postal').value.toUpperCase().replace(/[^A-Z0-9]/g,''),ph=$('phone').value.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');
-  const em=$('email').value.trim(),needs=$('reply').value==='Email';
+  const ph=$('phone').value.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');
   const errs=[
     fail('name',$('name').value.trim()?'':'Please add your name.')&&'name',
-    fail('phone',/^[2-9]\d{2}[2-9]\d{6}$/.test(ph)?'':'Use a 10-digit number like 204-555-0123.')&&'phone',
-    fail('email',em?(/^\S+@\S+\.\S+$/.test(em)?'':'Check this email address.'):(needs?'Add your email so we can reply.':''))&&'email',
-    fail('postal',/^[A-Z]\d[A-Z]\d[A-Z]\d$/.test(pc)?'':'Use a postal code like R2J 1A1.')&&'postal',
-    fail('notes',$('notes').value.trim()?'':'List what needs to go.')&&'notes'].filter(Boolean);
+    fail('phone',/^[2-9]\d{9}$/.test(ph)?'':'Please enter all 10 digits, like 204-555-0123.')&&'phone',
+    fail('notes',$('notes').value.trim()?'':"Please tell us what you'd like removed.")&&'notes'].filter(Boolean);
   $('st').textContent='';
   if(errs.length){e.preventDefault();$(errs[0]).focus();return}
   if(!LIVE){e.preventDefault();$('st').textContent='Not sent: this is a preview. The form sends from the live website only.';return}
-  $('postal').value=pc.slice(0,3)+' '+pc.slice(3);$('phone').value=ph.replace(/(\d{3})(\d{3})(\d{4})/,'$1-$2-$3');
-  $('subject').value=`Quote request: ${$('job').value}, ${$('load').value}, ${$('postal').value}`;
+  $('phone').value=ph.replace(/(\d{3})(\d{3})(\d{4})/,'$1-$2-$3');
+  $('subject').value=`Quote request from ${$('name').value.trim()}, ${$('phone').value}`;
   $('next').value=location.origin+location.pathname+'?sent=1';
   $('f').action='https://formsubmit.co/'+TO;$('send').textContent='Sending...';
 });
 $('f').addEventListener('input',e=>{if($('e-'+e.target.id))fail(e.target.id,'')});
 document.querySelector('a[href="#privacy"]').addEventListener('click',()=>{$('privacy').open=true});
-addEventListener('pageshow',()=>{$('send').textContent='Send my request'});
+addEventListener('pageshow',()=>{$('send').textContent='Get my price'});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#f input[id]:not([type=file]):not([type=hidden]),#f select,#notes').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b){e.value=b;if(e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))}})})</script>
