@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-Assisted Marketplace Operations — Oleksandr Sheniak</title>
+  <meta name="description" content="How I run a one-person resale business with 1,000+ live listings on an AI-assisted listing, pricing and reporting system." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="shield.svg" />
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg2: #161b22;
+      --bg3: #1c2128;
+      --border: #30363d;
+      --accent: #58a6ff;
+      --accent2: #3fb950;
+      --accent3: #f0883e;
+      --text: #e6edf3;
+      --text2: #8b949e;
+      --text3: #c9d1d9;
+      --pill-bg: #1f2937;
+      --radius: 10px;
+      --logo1: #ff4500;
+      --logo2: #ff8c00;
+    }
+    .logo-gradient {
+      background: linear-gradient(135deg, var(--logo1), var(--logo2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13,17,23,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+    }
+    nav .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+    nav .logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.95rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav ul {
+      list-style: none;
+      flex-direction: column;
+      gap: 0;
+      position: absolute;
+      top: 60px;
+      right: 1rem;
+      width: max-content;
+      background: rgba(13,17,23,0.97);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.6rem 0;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+      opacity: 0;
+      transform: translateY(-12px) scale(0.94);
+      transform-origin: top right;
+      pointer-events: none;
+      transition: opacity 0.35s cubic-bezier(0.34,1.56,0.64,1),
+                  transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    nav ul.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    nav ul li a {
+      display: block;
+      padding: 0.75rem 1.6rem;
+      font-size: 0.95rem;
+      text-align: right;
+    }
+    nav a {
+      color: var(--text2);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--text); }
+    .nav-toggle {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+    .nav-toggle .cloud {
+      font-size: 1.4rem;
+      line-height: 1;
+      transition: transform 0.3s ease;
+    }
+    .nav-toggle .dots {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      align-items: center;
+    }
+    .nav-toggle .dots span {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--text2);
+      display: block;
+      transition: background 0.2s ease, transform 0.3s ease;
+    }
+    .nav-toggle.active .cloud { transform: rotate(-10deg) scale(1.1); }
+    .nav-toggle.active .dots span { background: var(--accent); }
+    .nav-toggle.active .dots span:nth-child(1) { transform: translateY(2px); }
+    .nav-toggle.active .dots span:nth-child(3) { transform: translateY(-2px); }
+
+    /* HERO */
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 2rem 2rem;
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: flex-start;
+      gap: 2rem;
+    }
+    .hero-text { flex: 1; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(88,166,255,0.08);
+      border: 1px solid rgba(88,166,255,0.25);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .hero-badge .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent2);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+    h1 span { color: var(--accent); }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--text2);
+      margin-bottom: 1.2rem;
+      font-weight: 400;
+    }
+    .hero-desc {
+      color: var(--text3);
+      font-size: 0.95rem;
+      max-width: 560px;
+      margin-bottom: 2rem;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.6rem 1.3rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #0d1117;
+    }
+    .btn-primary:hover { background: #79b8ff; }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .hero-links {
+      display: flex;
+      gap: 1.2rem;
+      align-items: center;
+    }
+    .hero-links a {
+      color: var(--text2);
+      text-decoration: none;
+      font-size: 0.84rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: color 0.2s;
+    }
+    .hero-links a:hover { color: var(--accent); }
+    .hero-avatar {
+      width: 140px;
+      height: 140px;
+      align-self: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1c2128, #0d1117);
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-avatar-inner {
+      font-size: 5rem;
+      line-height: 1;
+    }
+    .hero-avatar::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      z-index: -1;
+    }
+
+    /* SECTION */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, var(--logo1), var(--logo2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    h2 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      letter-spacing: -0.02em;
+    }
+    .section-desc {
+      color: var(--text2);
+      font-size: 0.9rem;
+      margin-bottom: 2.5rem;
+    }
+
+    /* STATS */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+      margin-bottom: 0;
+    }
+    .stat-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.4rem;
+      text-align: center;
+    }
+    .stat-card .num {
+      font-size: 1.9rem;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      background: linear-gradient(135deg, var(--logo1), var(--logo2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-card .label {
+      font-size: 0.8rem;
+      color: var(--text2);
+      margin-top: 0.2rem;
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.2rem;
+    }
+    .skill-group {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+    }
+    .skill-group-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text2);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .skill-group-title .icon { font-size: 1rem; }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .pill {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--text3);
+      font-size: 0.77rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 20px;
+      font-family: 'JetBrains Mono', monospace;
+      transition: all 0.2s;
+    }
+    .pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .pill.active {
+      background: rgba(88,166,255,0.1);
+      border-color: rgba(88,166,255,0.4);
+      color: var(--accent);
+    }
+
+    /* EXPERIENCE */
+    .timeline { display: flex; flex-direction: column; gap: 0; }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      position: relative;
+      padding-bottom: 2.5rem;
+    }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-item::before { display: none; }
+    .timeline-item:last-child::before { display: none; }
+    .timeline-date {
+      text-align: left;
+      padding-top: 2px;
+      padding-bottom: 0.4rem;
+    }
+    .timeline-date .date-range {
+      font-size: 0.78rem;
+      color: var(--text2);
+      font-family: 'JetBrains Mono', monospace;
+      line-height: 1.4;
+    }
+    .timeline-date .date-dur {
+      font-size: 0.72rem;
+      color: var(--text2);
+      opacity: 0.6;
+    }
+    .timeline-content {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.3rem 1.5rem;
+      position: relative;
+    }
+    .timeline-content::before {
+      content: '';
+      display: none;
+      position: absolute;
+      left: -9px;
+      top: 12px;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--logo1), var(--logo2));
+      border: 2px solid var(--bg);
+    }
+    .job-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.15rem;
+    }
+    .job-company {
+      font-size: 0.85rem;
+      margin-bottom: 0.2rem;
+      background: linear-gradient(135deg, var(--logo1), var(--logo2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .job-location {
+      font-size: 0.78rem;
+      color: var(--text2);
+      margin-bottom: 0.8rem;
+    }
+    .job-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .job-bullets li {
+      font-size: 0.85rem;
+      color: var(--text3);
+      padding-left: 1rem;
+      position: relative;
+    }
+    .job-bullets li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent2);
+      font-size: 0.75rem;
+    }
+    .job-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.8rem;
+    }
+    .job-tag {
+      font-size: 0.72rem;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--text2);
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.2rem;
+    }
+    .project-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      transition: border-color 0.2s;
+      text-decoration: none;
+    }
+    .project-card:hover { border-color: var(--accent); }
+    .project-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+    .project-icon { font-size: 1.4rem; }
+    .project-link-icon { color: var(--text2); font-size: 0.9rem; }
+    .project-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .project-desc {
+      font-size: 0.83rem;
+      color: var(--text2);
+      flex: 1;
+    }
+
+    /* CERTIFICATIONS */
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+    .cert-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.3rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+      transition: border-color 0.2s;
+    }
+    .cert-card:hover { border-color: var(--logo1); }
+    .cert-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .cert-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.15rem;
+    }
+    .cert-issuer {
+      font-size: 0.78rem;
+      color: var(--text2);
+    }
+    .cert-date {
+      font-size: 0.72rem;
+      color: var(--accent2);
+      font-family: 'JetBrains Mono', monospace;
+      margin-top: 0.15rem;
+    }
+    .cert-badge-inprogress {
+      display: inline-block;
+      background: rgba(240,136,62,0.1);
+      border: 1px solid rgba(240,136,62,0.3);
+      color: var(--accent3);
+      font-size: 0.65rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 10px;
+      margin-top: 0.25rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* EDUCATION */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.2rem;
+    }
+    .edu-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+    }
+    .edu-degree {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+    }
+    .edu-school {
+      font-size: 0.85rem;
+      margin-bottom: 0.2rem;
+      background: linear-gradient(135deg, var(--logo1), var(--logo2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .edu-years {
+      font-size: 0.78rem;
+      color: var(--text2);
+      font-family: 'JetBrains Mono', monospace;
+      margin-bottom: 0.5rem;
+    }
+    .edu-detail {
+      font-size: 0.82rem;
+      color: var(--text2);
+    }
+
+    /* CONTACT */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .contact-item {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      text-decoration: none;
+      transition: border-color 0.2s;
+    }
+    .contact-item:hover { border-color: var(--accent); }
+    .contact-item-icon { font-size: 1.3rem; }
+    .contact-label {
+      font-size: 0.72rem;
+      color: var(--text2);
+      margin-bottom: 0.1rem;
+    }
+    .contact-value {
+      font-size: 0.85rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 2rem;
+      color: var(--text2);
+      font-size: 0.8rem;
+    }
+    footer span { color: var(--accent); }
+
+    /* DESKTOP */
+    @media (min-width: 769px) {
+      .nav-toggle { display: none; }
+      nav ul {
+        display: flex;
+        flex-direction: row;
+        gap: 1.6rem;
+        position: static;
+        width: auto;
+        background: none;
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        backdrop-filter: none;
+        box-shadow: none;
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+        transition: none;
+      }
+      nav ul li a {
+        display: inline;
+        padding: 0;
+        font-size: 0.88rem;
+        text-align: left;
+      }
+      .hero {
+        flex-direction: row;
+        align-items: center;
+        padding: 5rem 2rem 4rem;
+        gap: 3rem;
+      }
+      .hero-avatar { width: 220px; height: 220px; align-self: auto; }
+      h1 { font-size: 2.8rem; }
+      .timeline-item {
+        grid-template-columns: 140px 1fr;
+        gap: 0 2rem;
+      }
+      .timeline-item::before {
+        display: block;
+        content: '';
+        position: absolute;
+        left: 148px;
+        top: 10px;
+        bottom: 0;
+        width: 1px;
+        background: var(--border);
+      }
+      .timeline-item:last-child::before { display: none; }
+      .timeline-date { text-align: right; padding-bottom: 0; }
+      .timeline-content::before { display: block; }
+    }
+  </style>
+  <style>
+    .page { max-width: 760px; }
+    .page h1 { margin-top: 0.4rem; }
+    .page .lead { color: var(--text3); font-size: 1.05rem; margin: 0.8rem 0 1.4rem; }
+    .page h2 { font-size: 1.3rem; margin: 2.8rem 0 0.8rem; }
+    .page p { color: var(--text3); }
+    .page ul.plain { list-style: none; display: grid; gap: 0.9rem; }
+    .page ul.plain li { color: var(--text3); }
+    .page ul.plain strong { color: var(--text); }
+    .page .stats { grid-template-columns: repeat(2, 1fr); }
+    @media (min-width: 700px) { .page .stats { grid-template-columns: repeat(4, 1fr); } }
+    .page .note { font-size: 0.85rem; color: var(--text2); margin-top: 0.9rem; }
+    .page .hero-actions { margin: 2.8rem 0 0; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="https://www.sheniaks.com/">~/sheniaks</a>
+    <a href="https://www.sheniaks.com/#projects">← All projects</a>
+  </div>
+</nav>
+
+<section class="page" style="border-top:none;">
+  <div class="section-label">// project</div>
+  <h1>AI-Assisted Marketplace Operations</h1>
+  <p class="lead">A one-person resale business with 1,000+ live listings, run on a system I designed for listing, pricing and weekly reporting. AI does the drafting and analysis; I approve what goes live.</p>
+  <div class="pills">
+    <span class="pill">Claude</span>
+    <span class="pill">Excel/CSV</span><span class="pill">Facebook Marketplace</span>
+  </div>
+
+  <h2>The problem</h2>
+  <p>In October 2026 I had 688 items for sale and four bottlenecks: old stock wasn’t moving, each listing took too long, buyer chats went nowhere, and too few people saw the ads.</p>
+
+  <h2>What I built</h2>
+  <ul class="plain">
+    <li><strong>Photo-to-listing workflow.</strong> Photos go in; a researched, consistently formatted listing and a price appraisal come out.</li>
+    <li><strong>Pricing rules.</strong> Each item is held, cut, bundled or paused based on its age, season and search demand. No item is cut twice within two weeks unless I decide otherwise.</li>
+    <li><strong>Safe bulk updates.</strong> Every change is matched by item ID, and a listing whose price has already moved is left alone.</li>
+    <li><strong>Weekly sprints and targets.</strong> Each week has set targets. At the end, exports are checked against the sales log and the results set the next week’s targets and actions.</li>
+  </ul>
+
+  <h2>Results</h2>
+  <div class="stats">
+    <div class="stat-card"><div class="num">106</div><div class="label">sales in 11 weeks</div></div>
+    <div class="stat-card"><div class="num">85%</div><div class="label">of list price paid, on average</div></div>
+    <div class="stat-card"><div class="num">4.9★</div><div class="label">from 211 ratings</div></div>
+    <div class="stat-card"><div class="num">1,000+</div><div class="label">live listings, one person</div></div>
+  </div>
+  <p class="note">Sales Oct 5 – Dec 19, 2026. List-price share is based on the 94 sales matched to a listing. Rating as of Dec 24, 2026, with Facebook’s Highly rated and Very responsive badges.</p>
+
+  <h2>The community</h2>
+  <p>I also administer a public Winnipeg buy-and-sell group with 9,200 members.</p>
+
+  <h2>What I learned</h2>
+  <p>Listing faster than you sell creates its own problem: books and media became half the shop but were among the slowest categories to sell. Token price drops did little, while larger planned cuts were often followed by a sale within days.</p>
+
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="https://www.sheniaks.com/#contact">Get in Touch</a>
+    <a class="btn btn-outline" href="https://github.com/sheniaks" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</section>
+
+<footer>
+  <p>Built with care · <span>Oleksandr Sheniak</span> · 2026 · Winnipeg, Canada</p>
+</footer>
+
+</body>
+</html>
